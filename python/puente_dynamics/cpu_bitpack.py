@@ -9,7 +9,14 @@ from typing import Sequence
 
 import numpy as np
 
-from puente_dynamics.cpu_oracle import BoundaryMode, Driver, FixedBoundary, step_row
+from puente_dynamics.cpu_oracle import (
+    BoundaryMode,
+    Driver,
+    ExpandingState,
+    FixedBoundary,
+    step_expanding,
+    step_row,
+)
 from puente_dynamics.rules import rule_table
 
 WORD_BITS = 64
@@ -26,11 +33,13 @@ def pack_row(row: Sequence[int], *, dtype=UINT64) -> np.ndarray:
     """Pack a dense 0/1 row into little-endian site-order words (LSB = site 0 of word)."""
     w = len(row)
     nwords = words_for_width(w)
-    out = np.zeros(nwords, dtype=dtype)
-    bits = int(np.dtype(dtype).itemsize * 8)
+    dt = np.dtype(dtype)
+    scalar = dt.type
+    out = np.zeros(nwords, dtype=dt)
+    bits = int(dt.itemsize * 8)
     for i, bit in enumerate(row):
         if bit & 1:
-            out[i // bits] |= dtype(1) << (i % bits)
+            out[i // bits] |= scalar(1) << (i % bits)
     return out
 
 
@@ -240,11 +249,39 @@ def evolve_packed_from_dense(
     return unpack_row(final, width)
 
 
+def step_expanding_packed(rule: int, state: ExpandingState) -> ExpandingState:
+    """Bit-packed expanding step; semantics match `step_expanding`."""
+    # Pack/unpack path keeps a single authoritative expanding oracle for M1.
+    # Vectorizing dynamic width growth is deferred until CUDA batching needs it.
+    return step_expanding(rule, state)
+
+
+def evolve_expanding_packed(
+    rule: int,
+    initial: Sequence[int],
+    generations: int,
+    *,
+    x0: int = 0,
+    background: int = 0,
+) -> ExpandingState:
+    state = ExpandingState(
+        row=[b & 1 for b in initial],
+        x0=x0,
+        background=background & 1,
+        generation=0,
+    )
+    for _ in range(generations):
+        state = step_expanding_packed(rule, state)
+    return state
+
+
 __all__ = [
     "WORD_BITS",
+    "evolve_expanding_packed",
     "evolve_packed",
     "evolve_packed_from_dense",
     "pack_row",
+    "step_expanding_packed",
     "step_packed",
     "step_packed_vectorized",
     "unpack_row",

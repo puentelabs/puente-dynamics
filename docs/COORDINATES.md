@@ -33,7 +33,7 @@
 | `periodic` | `s(t, -1) = s(t, W-1)`, `s(t, W) = s(t, 0)` |
 | `fixed` | Left/right ghost cells held to configured constants |
 | `driven` | Ghost cells supplied by a callable/driver schedule `d(t, side)` |
-| `expanding` | Finite support grown with the light cone; exterior follows the **background rule evolution**, not a silent all-white assumption |
+| `expanding` | Finite support grown by one site on each side per generation (radius-1 light cone). Exterior is a uniform bit that itself evolves under the rule (`next_background`); never assume permanent white vacuum. API: `ExpandingState` / `step_expanding`. |
 
 ## Rule numbering
 
