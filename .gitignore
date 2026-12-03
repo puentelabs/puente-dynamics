@@ -1,0 +1,90 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.python-version
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# --- Test / coverage / type ---
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# --- Native / CUDA build ---
+*.o
+*.obj
+*.lib
+*.a
+*.so
+*.dll
+*.exp
+*.pdb
+*.ilk
+*.exe
+!tools/bin/.gitkeep
+cmake-build-*/
+build-cuda/
+*.ptx
+*.cubin
+*.fatbin
+
+# --- IDE / OS ---
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Local agent / machine state (never publish) ---
+.agent/
+.claims.local.json
+*.local.md
+site-packages/
+
+# --- Experiment outputs (regenerate; keep recipes) ---
+experiments/**/out/
+experiments/**/results/
+experiments/**/*.bin
+experiments/**/*.npz
+experiments/**/*.npz.gz
+!experiments/**/README.md
+!experiments/.gitkeep
+benchmarks/**/out/
+benchmarks/**/results/
+!benchmarks/**/README.md
+
+# --- Large artifacts ---
+*.npy
+*.npz
+*.h5
+*.parquet
+*.mp4
+*.png
+!docs/**/*.png
+!app/**/*.png
+
+# --- Secrets / private research (hard deny) ---
+**/credentials*
+**/secrets*
+**/*private*
+**/journal/
+**/RESEARCH_LOG*
+**/OPEN_GAPS*
+**/FAILED_APPROACHES*
+**/HANDOFF*
+**/*.olean
+**/*.ir
+**/Rule30PrizeKit*/

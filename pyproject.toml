@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "puente-dynamics"
+version = "0.1.0.dev0"
+description = "GPU-accelerated elementary cellular automata research laboratory for Information Dynamics"
+readme = "README.md"
+requires-python = ">=3.10"
+# License intentionally unset until owner approval (see LICENSE.RECOMMENDATION.md).
+authors = [{ name = "Puente Labs" }]
+keywords = [
+  "cellular-automata",
+  "cuda",
+  "information-dynamics",
+  "gpu",
+  "rule-30",
+]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering",
+]
+dependencies = [
+  "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+cuda = [
+  # Prefer CuPy matching the installed CUDA toolkit; pin after environment lock.
+  # "cupy-cuda12x>=13.0",
+]
+viz = [
+  "pygame>=2.5",
+]
+dev = [
+  "pytest>=7.4",
+  "pytest-benchmark>=4.0",
+  "ruff>=0.4",
+]
+
+[project.scripts]
+puente-dynamics = "puente_dynamics.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["python"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "cuda: tests that require a working CUDA device",
+  "slow: longer benchmarks or exhaustive suites",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

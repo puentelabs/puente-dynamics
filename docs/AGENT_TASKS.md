@@ -1,0 +1,134 @@
+# Agent task board
+
+**How to claim:** change `Status` from `open` → `claimed`, set `Owner` and `Claimed` (UTC).  
+**How to finish:** `Status` → `done`, add `Done` commit SHA / PR, fill `Notes`.  
+**Blocked:** `Status` → `blocked` and say why. Do not claim a task whose `Depends` are not all `done`.
+
+Statuses: `open` · `claimed` · `blocked` · `done` · `cancelled`
+
+Coordinates with [`FEATURES.md`](FEATURES.md) and [`AGENTS.md`](../AGENTS.md).
+
+---
+
+## Milestone 0 — Bootstrap (repo hygiene)
+
+| ID | Task | Feature | Depends | Status | Owner | Claimed | Done | Notes |
+|---|---|---|---|---|---|---|---|---|
+| T0.1 | Create isolated repo layout, `.gitignore`, README, `pyproject.toml` | F0.1 | — | done | Grok | 2026-12-03 | bootstrap | Outside Rule30 trees |
+| T0.2 | Write FEATURES + AGENT_TASKS + AGENTS coordination docs | F0.2 | T0.1 | done | Grok | 2026-12-03 | bootstrap | This board |
+| T0.3 | Record reference-host environment snapshot | F0.5 | T0.1 | done | Grok | 2026-12-03 | bootstrap | `docs/ENVIRONMENT.md` |
+| T0.4 | Create dedicated local venv/conda env; document activate steps | F0.5 | T0.3 | done | Grok | 2026-12-03 | bootstrap | `.venv` local; activate `.\\.venv\\Scripts\\activate` |
+| T0.5 | Add SPDX/header policy stub + third-party research notes skeleton | F0.3 | T0.2 | open | — | — | — | No LICENSE file until owner |
+| T0.6 | Draft GitHub Actions CPU CI workflow (disabled until remote) | F0.4 | T0.4 | open | — | — | — | |
+
+---
+
+## Milestone 1 — Working engine + correctness + first numbers
+
+### Prior art & design
+
+| ID | Task | Feature | Depends | Status | Owner | Claimed | Done | Notes |
+|---|---|---|---|---|---|---|---|---|
+| T1.1 | Write short prior-art note: CAE, bit-packing, temporal blocking, CuPy RawKernel, LOP3, CellPyLib, Taichi | F2.1 | T0.2 | open | — | — | — | Licenses + what we reuse |
+| T1.2 | Document Wolfram rule numbering ↔ Boolean LUT ↔ PTX `lop3.b32` immLut mapping with tests | F2.2 | T1.1 | open | — | — | — | Must be exact |
+
+### CPU oracle
+
+| ID | Task | Feature | Depends | Status | Owner | Claimed | Done | Notes |
+|---|---|---|---|---|---|---|---|---|
+| T1.10 | Pure-Python reference: 256 rules, periodic/fixed, single-row step | F1.1 | T0.4 | done | Grok | 2026-12-03T03:55:00Z | bootstrap | `cpu_oracle` + exhaustive truth-table tests green |
+| T1.11 | Bit-packed NumPy/CPU row evolve (uint64) with halo shifts | F1.2 | T1.10 | open | — | — | — | |
+| T1.12 | Boundary drivers + expanding seed light-cone growth | F1.3 F1.4 | T1.11 | open | — | — | — | |
+| T1.13 | Uniform background evolution (non-permanent vacuum) | F1.5 | T1.12 | open | — | — | — | |
+| T1.14 | C/C++ bit-packed CPU baseline for fair benchmarks | F7.G | T1.11 | open | — | — | — | Optional C# later |
+
+### CUDA path
+
+| ID | Task | Feature | Depends | Status | Owner | Claimed | Done | Notes |
+|---|---|---|---|---|---|---|---|---|
+| T1.20 | Choose binding strategy (CuPy RawKernel vs thin CUDA ext) and lock toolkit | F2.2 | T0.4 T1.1 | open | — | — | — | Prefer CuPy 12.x with nvcc 12.4 |
+| T1.21 | Implement bit-packed step kernel for all 256 rules | F2.2 F2.3 F2.4 | T1.2 T1.20 T1.11 | open | — | — | — | Ping-pong buffers |
+| T1.22 | Host API: upload IC, evolve N gens, download row/region | F3.1 | T1.21 | open | — | — | — | |
+| T1.23 | Batched independent universes kernel | F2.5 F3.3 | T1.21 | open | — | — | — | |
+
+### Python API / CLI / reproducibility
+
+| ID | Task | Feature | Depends | Status | Owner | Claimed | Done | Notes |
+|---|---|---|---|---|---|---|---|---|
+| T1.30 | Package skeleton `puente_dynamics` with Engine protocol (cpu/cuda) | F3.1 F5.5 | T1.10 | open | — | — | — | |
+| T1.31 | Extractors: row, column, diagonal, spacetime region | F3.1 | T1.30 T1.11 | open | — | — | — | |
+| T1.32 | Experiment manifest writer (JSON): rule, seed, coords, boundary, gens, backend, version | F3.6 | T1.30 | open | — | — | — | |
+| T1.33 | CLI: evolve / dump / compare | F3.2 | T1.31 T1.32 | open | — | — | — | |
+| T1.34 | Perturbation API + XOR/Hamming helpers | F3.4 F4.1 F4.6 | T1.31 | open | — | — | — | Label as measurements |
+| T1.35 | Checkpoint save/load + restart equality tests | F3.5 F8.6 | T1.32 T1.22 | open | — | — | — | |
+
+### Correctness suite
+
+| ID | Task | Feature | Depends | Status | Owner | Claimed | Done | Notes |
+|---|---|---|---|---|---|---|---|---|
+| T1.40 | Exhaustive local truth-table tests for all 256 rules | F8.1 | T1.10 | open | — | — | — | |
+| T1.41 | Width battery 31/32/33/63/64/65 vs Python oracle | F8.3 | T1.11 | open | — | — | — | |
+| T1.42 | Expanding + background mode tests | F8.4 | T1.12 T1.13 | open | — | — | — | |
+| T1.43 | CPU↔CUDA bitwise identity across all 256 rules (sampled widths/gens) | F8.2 | T1.21 T1.40 | open | — | — | — | Marker `cuda` |
+| T1.44 | Perturbation parity CPU vs CUDA | F8.5 | T1.34 T1.43 | open | — | — | — | |
+
+### Benchmarks & telemetry
+
+| ID | Task | Feature | Depends | Status | Owner | Claimed | Done | Notes |
+|---|---|---|---|---|---|---|---|---|
+| T1.50 | Benchmark harness: kernel / transfer / init / e2e split | F7.H F6.1 | T1.22 T1.14 | open | — | — | — | Short runs only |
+| T1.51 | Workload A: expanding singleton CPU vs GPU | F7.A | T1.50 | open | — | — | — | Report CUPSS |
+| T1.52 | Workload B: large fixed width | F7.B | T1.50 | open | — | — | — | |
+| T1.53 | Workload C: many small universes | F7.C | T1.23 T1.50 | open | — | — | — | |
+| T1.54 | NVML telemetry helper (util, VRAM, temp, power if available) | F6.1 F6.2 | T0.4 | open | — | — | — | Read-only |
+| T1.55 | Cancellation + max VRAM/host buffer guards | F6.4 | T1.22 | open | — | — | — | |
+
+### Basic visual lab (optional)
+
+| ID | Task | Feature | Depends | Status | Owner | Claimed | Done | Notes |
+|---|---|---|---|---|---|---|---|---|
+| T1.60 | Minimal pygame/GLFW viewer: exact cells, NN scale, pan/zoom stub | F5.1 | T1.31 | open | — | — | — | Optional `[viz]` |
+| T1.61 | Wire start/pause/cancel to engine | F5.2 | T1.60 T1.55 | open | — | — | — | |
+
+### Milestone 1 closeout
+
+| ID | Task | Feature | Depends | Status | Owner | Claimed | Done | Notes |
+|---|---|---|---|---|---|---|---|---|
+| T1.90 | Write `docs/MILESTONE1_REPORT.md` with measured numbers + bottlenecks + ROI proposals | F7.* | T1.43 T1.51 T1.52 | open | — | — | — | No unverified speedup claims |
+| T1.91 | Owner review gate: publish/license/power-ladder authorization | F0.3 F6.5 | T1.90 | open | — | — | — | Human only |
+
+---
+
+## Milestone 2+ — backlog (do not start until M1 report)
+
+| ID | Task | Feature | Depends | Status | Owner | Claimed | Done | Notes |
+|---|---|---|---|---|---|---|---|---|
+| T2.1 | Shared-memory temporal blocking prototype + measure | F2.6 | T1.90 | open | — | — | — | |
+| T2.2 | CUDA Graphs / persistent kernel comparison | F2.7 | T1.90 | open | — | — | — | |
+| T2.3 | Device-side observers (Hamming, XOR reduce, pattern count) | F2.8 F4.* | T1.90 | open | — | — | — | |
+| T2.4 | Streaming observation API (no full spacetime host copy) | F3.7 | T1.90 | open | — | — | — | |
+| T2.5 | Propagation front / velocity estimators | F4.2 | T1.90 | open | — | — | — | |
+| T2.6 | Block entropy / MI / lagged correlation modules | F4.3 F4.4 | T1.90 | open | — | — | — | Measurement ≠ certificate |
+| T2.7 | Dyadic-scale comparison toolkit | F4.5 | T1.90 | open | — | — | — | |
+| T2.8 | Richer visual lab: multi-rule compare, diff overlay, region tools | F5.3 F5.4 | T1.61 | open | — | — | — | |
+| T2.9 | Workloads D/E/F + joules metric | F7.D–F F6.3 | T1.90 T1.54 | open | — | — | — | |
+| T2.10 | Power-limit ladder protocol doc + scripts (no apply) | F6.5 | T1.90 | open | — | — | — | Owner must approve apply |
+| T2.11 | Public release checklist (LICENSE, NOTICE, CI, tag) | F0.3 F0.4 | T1.91 | open | — | — | — | |
+
+---
+
+## Suggested parallel lanes (for multiple agents)
+
+| Lane | Grab these first | Avoid colliding on |
+|---|---|---|
+| **A — Docs/design** | T1.1, T1.2, T0.5 | Kernel code |
+| **B — CPU oracle** | T1.10 → T1.14, T1.40–T1.42 | CUDA files |
+| **C — CUDA** | T1.20 → T1.23, T1.43 | Python API surface churn |
+| **D — API/CLI** | T1.30 → T1.35 | Low-level pack formats (agree ABI first) |
+| **E — Bench/viz** | T1.50–T1.55, T1.60–T1.61 | Changing kernel semantics mid-bench |
+
+**ABI handshake (do early):** document row bit-order (MSB/LSB ↔ cell index), generation indexing, and coordinate signs in `docs/COORDINATES.md` before CUDA and API lanes diverge — add task if missing:
+
+| ID | Task | Feature | Depends | Status | Owner | Claimed | Done | Notes |
+|---|---|---|---|---|---|---|---|---|
+| T1.0 | Write `docs/COORDINATES.md` (axes, bit packing endianness, gen indexing) | F3.6 | T0.2 | done | Grok | 2026-12-03 | bootstrap | Draft conventions locked for M1 |
