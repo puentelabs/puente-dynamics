@@ -29,15 +29,15 @@ Coordinates with [`FEATURES.md`](FEATURES.md) and [`AGENTS.md`](../AGENTS.md).
 
 | ID | Task | Feature | Depends | Status | Owner | Claimed | Done | Notes |
 |---|---|---|---|---|---|---|---|---|
-| T1.1 | Write short prior-art note: CAE, bit-packing, temporal blocking, CuPy RawKernel, LOP3, CellPyLib, Taichi | F2.1 | T0.2 | open | — | — | — | Licenses + what we reuse |
-| T1.2 | Document Wolfram rule numbering ↔ Boolean LUT ↔ PTX `lop3.b32` immLut mapping with tests | F2.2 | T1.1 | open | — | — | — | Must be exact |
+| T1.1 | Write short prior-art note: CAE, bit-packing, temporal blocking, CuPy RawKernel, LOP3, CellPyLib, Taichi | F2.1 | T0.2 | done | Grok | 2026-12-03T05:23:00Z | — | `docs/prior_art.md` |
+| T1.2 | Document Wolfram rule numbering ↔ Boolean LUT ↔ PTX `lop3.b32` immLut mapping with tests | F2.2 | T1.1 | done | Grok | 2026-12-03T05:23:00Z | — | `docs/lop3_mapping.md` + tests; immLut=R for (L,C,R) |
 
 ### CPU oracle
 
 | ID | Task | Feature | Depends | Status | Owner | Claimed | Done | Notes |
 |---|---|---|---|---|---|---|---|---|
 | T1.10 | Pure-Python reference: 256 rules, periodic/fixed, single-row step | F1.1 | T0.4 | done | Grok | 2026-12-03T03:55:00Z | bootstrap | `cpu_oracle` + exhaustive truth-table tests green |
-| T1.11 | Bit-packed NumPy/CPU row evolve (uint64) with halo shifts | F1.2 | T1.10 | open | — | — | — | |
+| T1.11 | Bit-packed NumPy/CPU row evolve (uint64) with halo shifts | F1.2 | T1.10 | done | Grok | 2026-12-03T05:23:00Z | — | `cpu_bitpack`; widths 31–65 + all-256@64 |
 | T1.12 | Boundary drivers + expanding seed light-cone growth | F1.3 F1.4 | T1.11 | open | — | — | — | |
 | T1.13 | Uniform background evolution (non-permanent vacuum) | F1.5 | T1.12 | open | — | — | — | |
 | T1.14 | C/C++ bit-packed CPU baseline for fair benchmarks | F7.G | T1.11 | open | — | — | — | Optional C# later |
@@ -66,7 +66,7 @@ Coordinates with [`FEATURES.md`](FEATURES.md) and [`AGENTS.md`](../AGENTS.md).
 
 | ID | Task | Feature | Depends | Status | Owner | Claimed | Done | Notes |
 |---|---|---|---|---|---|---|---|---|
-| T1.40 | Exhaustive local truth-table tests for all 256 rules | F8.1 | T1.10 | open | — | — | — | |
+| T1.40 | Exhaustive local truth-table tests for all 256 rules | F8.1 | T1.10 | done | Grok | 2026-12-03 | — | Covered with LOP3 + rules tests |
 | T1.41 | Width battery 31/32/33/63/64/65 vs Python oracle | F8.3 | T1.11 | open | — | — | — | |
 | T1.42 | Expanding + background mode tests | F8.4 | T1.12 T1.13 | open | — | — | — | |
 | T1.43 | CPU↔CUDA bitwise identity across all 256 rules (sampled widths/gens) | F8.2 | T1.21 T1.40 | open | — | — | — | Marker `cuda` |

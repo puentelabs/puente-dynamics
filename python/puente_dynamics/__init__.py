@@ -10,3 +10,5 @@ __all__ = [
     "neighborhood_code",
     "rule_table",
 ]
+
+# Submodules: cpu_oracle, cpu_bitpack, lop3, cli
