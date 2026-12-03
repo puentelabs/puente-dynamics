@@ -35,6 +35,7 @@ htmlcov/
 *.exe
 !tools/bin/.gitkeep
 cmake-build-*/
+build-cpu/
 build-cuda/
 *.ptx
 *.cubin

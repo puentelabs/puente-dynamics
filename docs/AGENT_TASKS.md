@@ -40,7 +40,7 @@ Coordinates with [`FEATURES.md`](FEATURES.md) and [`AGENTS.md`](../AGENTS.md).
 | T1.11 | Bit-packed NumPy/CPU row evolve (uint64) with halo shifts | F1.2 | T1.10 | done | Grok | 2026-12-03T05:23:00Z | — | `cpu_bitpack`; widths 31–65 + all-256@64 |
 | T1.12 | Boundary drivers + expanding seed light-cone growth | F1.3 F1.4 | T1.11 | done | Grok | 2026-12-03T15:54:00Z | — | `EXPANDING` + `alternating_driver` |
 | T1.13 | Uniform background evolution (non-permanent vacuum) | F1.5 | T1.12 | done | Grok | 2026-12-03T15:54:00Z | — | `background.py` + odd-rule tests |
-| T1.14 | C/C++ bit-packed CPU baseline for fair benchmarks | F7.G | T1.11 | open | — | — | — | Optional C# later |
+| T1.14 | C/C++ bit-packed CPU baseline for fair benchmarks | F7.G | T1.11 | done | Grok | 2026-12-03T20:53:00Z | — | `eca_cpu_baseline`; ~4e9 CUPSS @ 1M×64 (reference-host) |
 
 ### CUDA path
 
