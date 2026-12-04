@@ -32,8 +32,7 @@ dependencies = [
 
 [project.optional-dependencies]
 cuda = [
-  # Prefer CuPy matching the installed CUDA toolkit; pin after environment lock.
-  # "cupy-cuda12x>=13.0",
+  "cupy-cuda12x>=13.0",
 ]
 viz = [
   "pygame>=2.5",

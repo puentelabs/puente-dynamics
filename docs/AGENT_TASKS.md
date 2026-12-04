@@ -46,16 +46,16 @@ Coordinates with [`FEATURES.md`](FEATURES.md) and [`AGENTS.md`](../AGENTS.md).
 
 | ID | Task | Feature | Depends | Status | Owner | Claimed | Done | Notes |
 |---|---|---|---|---|---|---|---|---|
-| T1.20 | Choose binding strategy (CuPy RawKernel vs thin CUDA ext) and lock toolkit | F2.2 | T0.4 T1.1 | open | — | — | — | Prefer CuPy 12.x with nvcc 12.4 |
-| T1.21 | Implement bit-packed step kernel for all 256 rules | F2.2 F2.3 F2.4 | T1.2 T1.20 T1.11 | open | — | — | — | Ping-pong buffers |
-| T1.22 | Host API: upload IC, evolve N gens, download row/region | F3.1 | T1.21 | open | — | — | — | |
-| T1.23 | Batched independent universes kernel | F2.5 F3.3 | T1.21 | open | — | — | — | |
+| T1.20 | Choose binding strategy (CuPy RawKernel vs thin CUDA ext) and lock toolkit | F2.2 | T0.4 T1.1 | done | Grok | 2026-12-04T06:17:00Z | — | CuPy RawModule + `cupy-cuda12x`; see `docs/CUDA_BINDING.md` |
+| T1.21 | Implement bit-packed step kernel for all 256 rules | F2.2 F2.3 F2.4 | T1.2 T1.20 T1.11 | done | Grok | 2026-12-04T06:17:00Z | — | `src/cuda/eca_step.cu` ping-pong |
+| T1.22 | Host API: upload IC, evolve N gens, download row/region | F3.1 | T1.21 | done | Grok | 2026-12-04T06:17:00Z | — | `cuda_backend.evolve_cuda*` |
+| T1.23 | Batched independent universes kernel | F2.5 F3.3 | T1.21 | done | Grok | 2026-12-04T06:17:00Z | — | `eca_step_u64_batched` |
 
 ### Python API / CLI / reproducibility
 
 | ID | Task | Feature | Depends | Status | Owner | Claimed | Done | Notes |
 |---|---|---|---|---|---|---|---|---|
-| T1.30 | Package skeleton `puente_dynamics` with Engine protocol (cpu/cuda) | F3.1 F5.5 | T1.10 | open | — | — | — | |
+| T1.30 | Package skeleton `puente_dynamics` with Engine protocol (cpu/cuda) | F3.1 F5.5 | T1.10 | done | Grok | 2026-12-04 | — | `engine.evolve` backends cpu/cpu_oracle/cuda |
 | T1.31 | Extractors: row, column, diagonal, spacetime region | F3.1 | T1.30 T1.11 | open | — | — | — | |
 | T1.32 | Experiment manifest writer (JSON): rule, seed, coords, boundary, gens, backend, version | F3.6 | T1.30 | open | — | — | — | |
 | T1.33 | CLI: evolve / dump / compare | F3.2 | T1.31 T1.32 | open | — | — | — | |
@@ -69,7 +69,7 @@ Coordinates with [`FEATURES.md`](FEATURES.md) and [`AGENTS.md`](../AGENTS.md).
 | T1.40 | Exhaustive local truth-table tests for all 256 rules | F8.1 | T1.10 | done | Grok | 2026-12-03 | — | Covered with LOP3 + rules tests |
 | T1.41 | Width battery 31/32/33/63/64/65 vs Python oracle | F8.3 | T1.11 | done | Grok | 2026-12-03T15:54:00Z | — | `test_width_battery.py` |
 | T1.42 | Expanding + background mode tests | F8.4 | T1.12 T1.13 | done | Grok | 2026-12-03T15:54:00Z | — | `test_expanding_and_drivers.py` |
-| T1.43 | CPU↔CUDA bitwise identity across all 256 rules (sampled widths/gens) | F8.2 | T1.21 T1.40 | open | — | — | — | Marker `cuda` |
+| T1.43 | CPU↔CUDA bitwise identity across all 256 rules (sampled widths/gens) | F8.2 | T1.21 T1.40 | done | Grok | 2026-12-04 | — | `test_cuda_backend.py` all-256 @64 + width battery |
 | T1.44 | Perturbation parity CPU vs CUDA | F8.5 | T1.34 T1.43 | open | — | — | — | |
 
 ### Benchmarks & telemetry

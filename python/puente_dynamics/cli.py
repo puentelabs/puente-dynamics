@@ -7,7 +7,8 @@ import json
 import sys
 
 from puente_dynamics import __version__
-from puente_dynamics.cpu_oracle import BoundaryMode, evolve, singleton_row
+from puente_dynamics.cpu_oracle import BoundaryMode, singleton_row
+from puente_dynamics.engine import evolve
 from puente_dynamics.rules import validate_rule30_table
 
 
@@ -16,11 +17,21 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--version", action="version", version=f"puente-dynamics {__version__}")
     sub = p.add_subparsers(dest="cmd", required=True)
 
-    e = sub.add_parser("evolve", help="Evolve an elementary CA (CPU oracle)")
+    e = sub.add_parser("evolve", help="Evolve an elementary CA")
     e.add_argument("--rule", type=int, required=True)
     e.add_argument("--width", type=int, default=63)
     e.add_argument("--generations", type=int, default=32)
-    e.add_argument("--boundary", choices=[m.value for m in BoundaryMode], default="periodic")
+    e.add_argument(
+        "--boundary",
+        choices=[m.value for m in BoundaryMode if m.value != "expanding"],
+        default="periodic",
+    )
+    e.add_argument(
+        "--backend",
+        choices=["cpu", "cpu_oracle", "cuda"],
+        default="cpu",
+        help="cpu=bitpack, cpu_oracle=dense Python, cuda=CuPy",
+    )
     e.add_argument("--singleton", action="store_true", help="Use a centered singleton seed")
     e.add_argument("--json", action="store_true", help="Emit final row as JSON")
 
@@ -39,16 +50,26 @@ def main(argv: list[str] | None = None) -> int:
             print("only --singleton is implemented in the stub; pass --singleton", file=sys.stderr)
             return 2
         ic = singleton_row(args.width)
-        final = evolve(
+        result = evolve(
             args.rule,
             ic,
             args.generations,
+            backend=args.backend,
             mode=BoundaryMode(args.boundary),
         )
         if args.json:
-            print(json.dumps({"rule": args.rule, "row": final, "backend": "cpu_oracle"}))
+            print(
+                json.dumps(
+                    {
+                        "rule": result.rule,
+                        "row": result.row,
+                        "backend": result.backend,
+                        "generations": result.generations,
+                    }
+                )
+            )
         else:
-            print("".join("█" if b else "·" for b in final))
+            print("".join("█" if b else "·" for b in result.row))
         return 0
     return 2
 

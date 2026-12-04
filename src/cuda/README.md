@@ -1,5 +1,7 @@
 # CUDA kernels
 
-Bit-packed elementary CA step kernels (task T1.20+).
+Bit-packed elementary CA (`eca_step.cu`), loaded via CuPy `RawModule`
+(`puente_dynamics.cuda_backend`). See `docs/CUDA_BINDING.md`.
 
-Target: RTX 4090, toolkit aligned with `docs/ENVIRONMENT.md` (prefer CUDA 12.4 `nvcc` until 13.x is validated).
+Build/runtime: project `.venv` with `cupy-cuda12x`; kernels compile through CuPy/NVRTC
+against the active GPU (RTX 4090 / sm_89).

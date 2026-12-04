@@ -22,6 +22,15 @@ Inspected 2026-12-03 (read-only). Do not treat this as a pinned lockfile.
 - Match CuPy wheel to a chosen toolkit (likely **CUDA 12.x** via `nvcc` 12.4 unless 13.x builds are validated).
 - Keep Rule30 research Python trees untouched.
 
+## Milestone 1 CUDA lock (2026-12-04)
+
+| Item | Value |
+|---|---|
+| Binding | CuPy `RawModule` + NVRTC (`docs/CUDA_BINDING.md`) |
+| Wheel in `.venv` | `cupy-cuda12x` 14.2.0 (runtime API 12090) |
+| Kernel source | `src/cuda/eca_step.cu` (no host C++ headers; NVRTC-safe) |
+| Device | RTX 4090 compute 8.9 |
+
 ## Safety
 
 - Idle observation at inspection: ~29°C, ~38 W / 480 W cap, ~2.7 GiB VRAM in use by desktop processes.
