@@ -56,11 +56,11 @@ Coordinates with [`FEATURES.md`](FEATURES.md) and [`AGENTS.md`](../AGENTS.md).
 | ID | Task | Feature | Depends | Status | Owner | Claimed | Done | Notes |
 |---|---|---|---|---|---|---|---|---|
 | T1.30 | Package skeleton `puente_dynamics` with Engine protocol (cpu/cuda) | F3.1 F5.5 | T1.10 | done | Grok | 2026-12-04 | — | `engine.evolve` backends cpu/cpu_oracle/cuda |
-| T1.31 | Extractors: row, column, diagonal, spacetime region | F3.1 | T1.30 T1.11 | open | — | — | — | |
-| T1.32 | Experiment manifest writer (JSON): rule, seed, coords, boundary, gens, backend, version | F3.6 | T1.30 | open | — | — | — | |
-| T1.33 | CLI: evolve / dump / compare | F3.2 | T1.31 T1.32 | open | — | — | — | |
-| T1.34 | Perturbation API + XOR/Hamming helpers | F3.4 F4.1 F4.6 | T1.31 | open | — | — | — | Label as measurements |
-| T1.35 | Checkpoint save/load + restart equality tests | F3.5 F8.6 | T1.32 T1.22 | open | — | — | — | |
+| T1.31 | Extractors: row, column, diagonal, spacetime region | F3.1 | T1.30 T1.11 | done | Grok | 2026-12-04 | — | `extractors.py` |
+| T1.32 | Experiment manifest writer (JSON): rule, seed, coords, boundary, gens, backend, version | F3.6 | T1.30 | done | Grok | 2026-12-04 | — | `manifest.py` |
+| T1.33 | CLI: evolve / dump / compare | F3.2 | T1.31 T1.32 | done | Grok | 2026-12-04 | — | + `bench` subcommand |
+| T1.34 | Perturbation API + XOR/Hamming helpers | F3.4 F4.1 F4.6 | T1.31 | done | Grok | 2026-12-04 | — | labeled measurement |
+| T1.35 | Checkpoint save/load + restart equality tests | F3.5 F8.6 | T1.32 T1.22 | done | Grok | 2026-12-04 | — | JSON + bin sidecar |
 
 ### Correctness suite
 
@@ -70,18 +70,18 @@ Coordinates with [`FEATURES.md`](FEATURES.md) and [`AGENTS.md`](../AGENTS.md).
 | T1.41 | Width battery 31/32/33/63/64/65 vs Python oracle | F8.3 | T1.11 | done | Grok | 2026-12-03T15:54:00Z | — | `test_width_battery.py` |
 | T1.42 | Expanding + background mode tests | F8.4 | T1.12 T1.13 | done | Grok | 2026-12-03T15:54:00Z | — | `test_expanding_and_drivers.py` |
 | T1.43 | CPU↔CUDA bitwise identity across all 256 rules (sampled widths/gens) | F8.2 | T1.21 T1.40 | done | Grok | 2026-12-04 | — | `test_cuda_backend.py` all-256 @64 + width battery |
-| T1.44 | Perturbation parity CPU vs CUDA | F8.5 | T1.34 T1.43 | open | — | — | — | |
+| T1.44 | Perturbation parity CPU vs CUDA | F8.5 | T1.34 T1.43 | done | Grok | 2026-12-04 | — | `test_cuda_perturbation.py` |
 
 ### Benchmarks & telemetry
 
 | ID | Task | Feature | Depends | Status | Owner | Claimed | Done | Notes |
 |---|---|---|---|---|---|---|---|---|
-| T1.50 | Benchmark harness: kernel / transfer / init / e2e split | F7.H F6.1 | T1.22 T1.14 | open | — | — | — | Short runs only |
-| T1.51 | Workload A: expanding singleton CPU vs GPU | F7.A | T1.50 | open | — | — | — | Report CUPSS |
-| T1.52 | Workload B: large fixed width | F7.B | T1.50 | open | — | — | — | |
-| T1.53 | Workload C: many small universes | F7.C | T1.23 T1.50 | open | — | — | — | |
-| T1.54 | NVML telemetry helper (util, VRAM, temp, power if available) | F6.1 F6.2 | T0.4 | open | — | — | — | Read-only |
-| T1.55 | Cancellation + max VRAM/host buffer guards | F6.4 | T1.22 | open | — | — | — | |
+| T1.50 | Benchmark harness: kernel / transfer / init / e2e split | F7.H F6.1 | T1.22 T1.14 | done | Grok | 2026-12-04 | — | `benchmarks/harness.py` |
+| T1.51 | Workload A: expanding singleton CPU vs GPU | F7.A | T1.50 | done | Grok | 2026-12-04 | — | true expanding CPU + lightcone fixed proxy GPU |
+| T1.52 | Workload B: large fixed width | F7.B | T1.50 | done | Grok | 2026-12-04 | — | CPU bitpack/native + CUDA split |
+| T1.53 | Workload C: many small universes | F7.C | T1.23 T1.50 | done | Grok | 2026-12-04 | — | batched grid.y |
+| T1.54 | NVML telemetry helper (util, VRAM, temp, power if available) | F6.1 F6.2 | T0.4 | done | Grok | 2026-12-04 | — | `telemetry.nvml_snapshot` read-only |
+| T1.55 | Cancellation + max VRAM/host buffer guards | F6.4 | T1.22 | done | Grok | 2026-12-04 | — | `guards` + wired into `evolve_cuda` |
 
 ### Basic visual lab (optional)
 
@@ -94,7 +94,7 @@ Coordinates with [`FEATURES.md`](FEATURES.md) and [`AGENTS.md`](../AGENTS.md).
 
 | ID | Task | Feature | Depends | Status | Owner | Claimed | Done | Notes |
 |---|---|---|---|---|---|---|---|---|
-| T1.90 | Write `docs/MILESTONE1_REPORT.md` with measured numbers + bottlenecks + ROI proposals | F7.* | T1.43 T1.51 T1.52 | open | — | — | — | No unverified speedup claims |
+| T1.90 | Write `docs/MILESTONE1_REPORT.md` with measured numbers + bottlenecks + ROI proposals | F7.* | T1.43 T1.51 T1.52 | done | Grok | 2026-12-04 | — | viz T1.60 still optional; gate T1.91 human |
 | T1.91 | Owner review gate: publish/license/power-ladder authorization | F0.3 F6.5 | T1.90 | open | — | — | — | Human only |
 
 ---

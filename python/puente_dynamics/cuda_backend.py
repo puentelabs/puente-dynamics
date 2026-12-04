@@ -100,9 +100,13 @@ def evolve_cuda(
     *,
     mode: BoundaryMode = BoundaryMode.PERIODIC,
     fixed: FixedBoundary | None = None,
+    cancel=None,
+    memory_guards=None,
 ) -> np.ndarray:
     """Evolve on device with ping-pong buffers; download final row only."""
     import cupy as cp
+
+    from puente_dynamics.guards import MemoryGuards, words_nbytes
 
     if generations < 0:
         raise ValueError("generations must be >= 0")
@@ -114,6 +118,10 @@ def evolve_cuda(
     nwords = words_for_width(width)
     if words.size != nwords:
         raise ValueError(f"expected {nwords} words for width {width}, got {words.size}")
+    guards = memory_guards or MemoryGuards()
+    host_bytes = words_nbytes(nwords)
+    guards.check_host(host_bytes)
+    guards.check_device(host_bytes * 2)  # ping-pong pair
     fixed = fixed or FixedBoundary()
     mod = _module()
     kern = mod.get_function("eca_step_u64")
@@ -131,9 +139,15 @@ def evolve_cuda(
         np.int32(fixed.right & 1),
     )
     cur, nxt = d_a, d_b
-    for _ in range(generations):
+    for gen in range(generations):
+        if cancel is not None:
+            cancel.raise_if_cancelled()
         kern(grid, (block,), (cur, nxt) + args_tail)
         cur, nxt = nxt, cur
+        # cooperative check cadence for long runs
+        if cancel is not None and (gen & 63) == 63:
+            cp.cuda.Stream.null.synchronize()
+            cancel.raise_if_cancelled()
     return cp.asnumpy(cur)
 
 

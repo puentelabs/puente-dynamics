@@ -1,14 +1,18 @@
-"""CLI entrypoint (Milestone 1 stub)."""
+"""CLI entrypoint (tasks T1.30 / T1.33)."""
 
 from __future__ import annotations
 
 import argparse
 import json
 import sys
+from pathlib import Path
 
 from puente_dynamics import __version__
 from puente_dynamics.cpu_oracle import BoundaryMode, singleton_row
 from puente_dynamics.engine import evolve
+from puente_dynamics.extractors import extract_column, extract_row, record_spacetime
+from puente_dynamics.manifest import make_manifest
+from puente_dynamics.perturbation import diff_rows, flip_site
 from puente_dynamics.rules import validate_rule30_table
 
 
@@ -34,6 +38,31 @@ def build_parser() -> argparse.ArgumentParser:
     )
     e.add_argument("--singleton", action="store_true", help="Use a centered singleton seed")
     e.add_argument("--json", action="store_true", help="Emit final row as JSON")
+    e.add_argument("--manifest", type=str, default=None, help="Write experiment manifest JSON path")
+
+    d = sub.add_parser("dump", help="Dump row/column/spacetime excerpt as JSON")
+    d.add_argument("--rule", type=int, required=True)
+    d.add_argument("--width", type=int, default=63)
+    d.add_argument("--generations", type=int, default=32)
+    d.add_argument("--boundary", choices=["periodic", "fixed"], default="periodic")
+    d.add_argument("--singleton", action="store_true")
+    d.add_argument("--what", choices=["row", "column", "spacetime"], default="row")
+    d.add_argument("--t", type=int, default=None, help="Row time (default: final)")
+    d.add_argument("--x", type=int, default=None, help="Column site")
+
+    c = sub.add_parser("compare", help="Compare two backends or a single-bit perturbation")
+    c.add_argument("--rule", type=int, required=True)
+    c.add_argument("--width", type=int, default=63)
+    c.add_argument("--generations", type=int, default=32)
+    c.add_argument("--boundary", choices=["periodic", "fixed"], default="periodic")
+    c.add_argument("--singleton", action="store_true")
+    c.add_argument("--backend-a", default="cpu")
+    c.add_argument("--backend-b", default="cpu_oracle")
+    c.add_argument("--flip", type=int, default=None, help="If set, compare IC vs flip at site")
+
+    b = sub.add_parser("bench", help="Run short Milestone-1 benchmark smoke suite")
+    b.add_argument("--full", action="store_true", help="Larger sizes (still short)")
+    b.add_argument("--out", type=str, default=None, help="Write JSON results")
 
     sub.add_parser("selfcheck", help="Run built-in sanity checks")
     return p
@@ -45,9 +74,10 @@ def main(argv: list[str] | None = None) -> int:
         validate_rule30_table()
         print("selfcheck ok", __version__)
         return 0
+
     if args.cmd == "evolve":
         if not args.singleton:
-            print("only --singleton is implemented in the stub; pass --singleton", file=sys.stderr)
+            print("only --singleton is implemented; pass --singleton", file=sys.stderr)
             return 2
         ic = singleton_row(args.width)
         result = evolve(
@@ -57,6 +87,14 @@ def main(argv: list[str] | None = None) -> int:
             backend=args.backend,
             mode=BoundaryMode(args.boundary),
         )
+        if args.manifest:
+            make_manifest(
+                rule=args.rule,
+                generations=args.generations,
+                backend=result.backend,
+                boundary=args.boundary,
+                initial=ic,
+            ).write(args.manifest)
         if args.json:
             print(
                 json.dumps(
@@ -71,6 +109,78 @@ def main(argv: list[str] | None = None) -> int:
         else:
             print("".join("█" if b else "·" for b in result.row))
         return 0
+
+    if args.cmd == "dump":
+        if not args.singleton:
+            print("pass --singleton", file=sys.stderr)
+            return 2
+        ic = singleton_row(args.width)
+        st = record_spacetime(
+            args.rule,
+            ic,
+            args.generations,
+            mode=BoundaryMode(args.boundary),
+        )
+        assert not isinstance(st, list)
+        if args.what == "row":
+            t = args.generations if args.t is None else args.t
+            payload = {"t": t, "row": extract_row(st, t)}
+        elif args.what == "column":
+            if args.x is None:
+                print("--x required for column", file=sys.stderr)
+                return 2
+            payload = {"x": args.x, "column": extract_column(st, args.x)}
+        else:
+            payload = {"spacetime": st.cells, "x0": st.x0}
+        print(json.dumps(payload))
+        return 0
+
+    if args.cmd == "compare":
+        if not args.singleton:
+            print("pass --singleton", file=sys.stderr)
+            return 2
+        ic = singleton_row(args.width)
+        mode = BoundaryMode(args.boundary)
+        if args.flip is not None:
+            from puente_dynamics.perturbation import evolve_pair
+
+            report = evolve_pair(
+                args.rule,
+                ic,
+                flip_site(ic, args.flip),
+                args.generations,
+                backend=args.backend_a,
+                mode=mode,
+            )
+            print(json.dumps({"hamming": report.hamming, "label": report.label, "width": report.width}))
+            return 0
+        a = evolve(args.rule, ic, args.generations, backend=args.backend_a, mode=mode)
+        b = evolve(args.rule, ic, args.generations, backend=args.backend_b, mode=mode)
+        report = diff_rows(a.row, b.row)
+        print(
+            json.dumps(
+                {
+                    "hamming": report.hamming,
+                    "backend_a": a.backend,
+                    "backend_b": b.backend,
+                    "equal": report.hamming == 0,
+                }
+            )
+        )
+        return 0
+
+    if args.cmd == "bench":
+        from puente_dynamics.benchmarks.harness import run_milestone1_smoke
+
+        suite = run_milestone1_smoke(short=not args.full)
+        text = suite.to_json()
+        if args.out:
+            Path(args.out).write_text(text, encoding="utf-8")
+            print(f"wrote {args.out} ({len(suite.samples)} samples)")
+        else:
+            print(text)
+        return 0
+
     return 2
 
 

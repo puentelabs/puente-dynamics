@@ -32,8 +32,11 @@ def bench_json(**kwargs) -> dict:
     exe = baseline_exe()
     if exe is None:
         raise FileNotFoundError("eca_cpu_baseline.exe not built; run tools/build_cpu_baseline.ps1")
+    # CLI flags use --gens/--reps; accept generations as alias.
+    key_map = {"generations": "gens", "generation": "gens"}
     args = [str(exe), "bench"]
     for k, v in kwargs.items():
-        args += [f"--{k}", str(v)]
+        flag = key_map.get(k, k)
+        args += [f"--{flag}", str(v)]
     out = subprocess.check_output(args, text=True)
     return json.loads(out.strip().splitlines()[-1])
