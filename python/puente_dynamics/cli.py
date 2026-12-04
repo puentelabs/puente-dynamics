@@ -64,6 +64,9 @@ def build_parser() -> argparse.ArgumentParser:
     b.add_argument("--full", action="store_true", help="Larger sizes (still short)")
     b.add_argument("--out", type=str, default=None, help="Write JSON results")
 
+    v = sub.add_parser("viz-check", help="Headless viz self-check (no GUI)")
+    v.add_argument("--png", type=str, default=None, help="Optional PNG path (needs pygame)")
+
     sub.add_parser("selfcheck", help="Run built-in sanity checks")
     return p
 
@@ -73,6 +76,17 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "selfcheck":
         validate_rule30_table()
         print("selfcheck ok", __version__)
+        return 0
+
+    if args.cmd == "viz-check":
+        from puente_dynamics.viz import render_singleton_png, run_headless_selfcheck
+
+        run_headless_selfcheck()
+        if args.png:
+            render_singleton_png(args.png)
+            print("wrote", args.png)
+        else:
+            print("viz-check ok", __version__)
         return 0
 
     if args.cmd == "evolve":

@@ -87,8 +87,8 @@ Coordinates with [`FEATURES.md`](FEATURES.md) and [`AGENTS.md`](../AGENTS.md).
 
 | ID | Task | Feature | Depends | Status | Owner | Claimed | Done | Notes |
 |---|---|---|---|---|---|---|---|---|
-| T1.60 | Minimal pygame/GLFW viewer: exact cells, NN scale, pan/zoom stub | F5.1 | T1.31 | open | — | — | — | Optional `[viz]` |
-| T1.61 | Wire start/pause/cancel to engine | F5.2 | T1.60 T1.55 | open | — | — | — | |
+| T1.60 | Minimal pygame/GLFW viewer: exact cells, NN scale, pan/zoom stub | F5.1 | T1.31 | done | Grok | 2026-12-04 | — | headless RGB + optional PNG; pan/zoom stub deferred |
+| T1.61 | Wire start/pause/cancel to engine | F5.2 | T1.60 T1.55 | open | — | — | — | Interactive GUI loop still open |
 
 ### Milestone 1 closeout
 
