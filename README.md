@@ -6,7 +6,7 @@ Puente Dynamics is infrastructure for **Information Dynamics**: controlled exper
 
 Rule 30 is a first application. The engine is **rule-agnostic** across all 256 elementary 1-D binary rules.
 
-> Status: **pre-alpha / Milestone 1 in progress**. Not yet published. License pending owner decision ([`LICENSE.RECOMMENDATION.md`](LICENSE.RECOMMENDATION.md)).
+> Status: **pre-alpha / Milestone 1 engine complete** (owner gate `T1.91` still open). Not yet published. License pending owner decision ([`LICENSE.RECOMMENDATION.md`](LICENSE.RECOMMENDATION.md)).
 
 ## What this is / is not
 
@@ -46,11 +46,15 @@ pip install -e ".[dev]"
 pytest -q
 python -m puente_dynamics --help
 python -m puente_dynamics selfcheck
+python -m puente_dynamics lab --steps 32   # headless lab smoke
+# python -m puente_dynamics lab            # pygame UI (needs [viz])
 ```
 
 On reference-host the bootstrap used a local `.venv` under this repo (gitignored). Do not reuse Rule30 research interpreters.
 
 CUDA extras and visual deps are optional (`pip install -e ".[cuda,viz]"` once pins are locked).
+
+CPU CI draft: [`.github/workflows/ci-cpu.yml`](.github/workflows/ci-cpu.yml) (`workflow_dispatch` only until a remote is enabled).
 
 ## Hardware reference
 

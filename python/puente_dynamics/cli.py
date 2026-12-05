@@ -67,6 +67,19 @@ def build_parser() -> argparse.ArgumentParser:
     v = sub.add_parser("viz-check", help="Headless viz self-check (no GUI)")
     v.add_argument("--png", type=str, default=None, help="Optional PNG path (needs pygame)")
 
+    lab = sub.add_parser("lab", help="Interactive lab (pygame); headless --steps for CI")
+    lab.add_argument("--rule", type=int, default=30)
+    lab.add_argument("--width", type=int, default=127)
+    lab.add_argument("--generations", type=int, default=200)
+    lab.add_argument("--scale", type=int, default=3)
+    lab.add_argument("--backend", choices=["cpu", "cpu_oracle"], default="cpu")
+    lab.add_argument(
+        "--steps",
+        type=int,
+        default=None,
+        help="Headless: run this many generations then exit (no pygame)",
+    )
+
     sub.add_parser("selfcheck", help="Run built-in sanity checks")
     return p
 
@@ -87,6 +100,35 @@ def main(argv: list[str] | None = None) -> int:
             print("wrote", args.png)
         else:
             print("viz-check ok", __version__)
+        return 0
+
+    if args.cmd == "lab":
+        from puente_dynamics.lab import LabConfig, LabSession, run_pygame
+
+        session = LabSession(
+            LabConfig(
+                rule=args.rule,
+                width=args.width,
+                max_generations=args.generations,
+                backend=args.backend,
+                scale=args.scale,
+            )
+        )
+        if args.steps is not None:
+            session.config.max_generations = args.steps
+            state = session.run_blocking()
+            print(
+                json.dumps(
+                    {
+                        "state": state.value,
+                        "generation": session.generation,
+                        "width": args.width,
+                        "rule": args.rule,
+                    }
+                )
+            )
+            return 0 if state.value == "finished" else 1
+        run_pygame(session)
         return 0
 
     if args.cmd == "evolve":

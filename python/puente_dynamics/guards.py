@@ -26,6 +26,10 @@ class CancelToken:
     def cancel(self) -> None:
         self._event.set()
 
+    def reset(self) -> None:
+        """Clear cancellation so the token can be reused after a stop."""
+        self._event.clear()
+
     @property
     def cancelled(self) -> bool:
         return self._event.is_set()

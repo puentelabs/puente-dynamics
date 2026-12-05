@@ -18,8 +18,8 @@ Coordinates with [`FEATURES.md`](FEATURES.md) and [`AGENTS.md`](../AGENTS.md).
 | T0.2 | Write FEATURES + AGENT_TASKS + AGENTS coordination docs | F0.2 | T0.1 | done | Grok | 2026-12-03 | bootstrap | This board |
 | T0.3 | Record reference-host environment snapshot | F0.5 | T0.1 | done | Grok | 2026-12-03 | bootstrap | `docs/ENVIRONMENT.md` |
 | T0.4 | Create dedicated local venv/conda env; document activate steps | F0.5 | T0.3 | done | Grok | 2026-12-03 | bootstrap | `.venv` local; activate `.\\.venv\\Scripts\\activate` |
-| T0.5 | Add SPDX/header policy stub + third-party research notes skeleton | F0.3 | T0.2 | open | — | — | — | No LICENSE file until owner |
-| T0.6 | Draft GitHub Actions CPU CI workflow (disabled until remote) | F0.4 | T0.4 | open | — | — | — | |
+| T0.5 | Add SPDX/header policy stub + third-party research notes skeleton | F0.3 | T0.2 | done | Grok | 2026-12-05 | — | `docs/SPDX_POLICY.md` + `docs/third_party/` |
+| T0.6 | Draft GitHub Actions CPU CI workflow (disabled until remote) | F0.4 | T0.4 | done | Grok | 2026-12-05 | — | `.github/workflows/ci-cpu.yml` workflow_dispatch only |
 
 ---
 
@@ -88,7 +88,7 @@ Coordinates with [`FEATURES.md`](FEATURES.md) and [`AGENTS.md`](../AGENTS.md).
 | ID | Task | Feature | Depends | Status | Owner | Claimed | Done | Notes |
 |---|---|---|---|---|---|---|---|---|
 | T1.60 | Minimal pygame/GLFW viewer: exact cells, NN scale, pan/zoom stub | F5.1 | T1.31 | done | Grok | 2026-12-04 | — | headless RGB + optional PNG; pan/zoom stub deferred |
-| T1.61 | Wire start/pause/cancel to engine | F5.2 | T1.60 T1.55 | open | — | — | — | Interactive GUI loop still open |
+| T1.61 | Wire start/pause/cancel to engine | F5.2 | T1.60 T1.55 | done | Grok | 2026-12-05 | — | `lab.LabSession` + pygame `lab` CLI; headless `--steps` |
 
 ### Milestone 1 closeout
 

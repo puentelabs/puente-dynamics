@@ -17,7 +17,7 @@
 | Bench | Split H2D / kernel / D2H / e2e; workloads A–C |
 | Telemetry/guards | Read-only NVML/CuPy snapshot; cancel token + host/device ceilings |
 
-Optional viz (`T1.60`+) remains open. License / remote / power-ladder apply remain **owner-only** (`T1.91`).
+Headless viz + interactive `LabSession` (`T1.60`/`T1.61`) landed. SPDX/third-party stubs and draft CPU CI (`T0.5`/`T0.6`) landed. License / remote / power-ladder apply remain **owner-only** (`T1.91`).
 
 ## Correctness
 
