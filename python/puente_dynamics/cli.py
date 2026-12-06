@@ -80,6 +80,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="Headless: run this many generations then exit (no pygame)",
     )
 
+    g = sub.add_parser("graph", help="Exact state-graph analysis (ring attractors / image language)")
+    g.add_argument("--rule", type=int, required=True)
+    g.add_argument("--width", type=int, default=16, help="Ring width for attractor structure")
+    g.add_argument("--image-n", type=int, default=12, help="Length for image-word count")
+    g.add_argument("--skip-ring", action="store_true")
+
     sub.add_parser("selfcheck", help="Run built-in sanity checks")
     return p
 
@@ -89,6 +95,35 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "selfcheck":
         validate_rule30_table()
         print("selfcheck ok", __version__)
+        return 0
+
+    if args.cmd == "graph":
+        from puente_dynamics.state_graph import (
+            image_word_count,
+            ring_structure,
+            shortest_forbidden_word,
+        )
+
+        report: dict = {"rule": args.rule, "label": "exact finite computation"}
+        fw = shortest_forbidden_word(args.rule)
+        report["surjective"] = fw is None
+        report["shortest_forbidden_word"] = fw
+        n = args.image_n
+        report["image_words"] = {"n": n, "count": image_word_count(args.rule, n), "of": 1 << n}
+        if not args.skip_ring:
+            rs = ring_structure(args.rule, args.width)
+            report["ring"] = {
+                "width": rs.width,
+                "n_states": rs.n_states,
+                "n_cycles": rs.n_cycles,
+                "n_cyclic": rs.n_cyclic,
+                "cycle_periods": rs.cycle_periods,
+                "max_transient": rs.max_transient,
+                "garden_of_eden": rs.n_garden_of_eden,
+                "image_size": rs.image_size,
+                "largest_basins": rs.basin_sizes[:5],
+            }
+        print(json.dumps(report))
         return 0
 
     if args.cmd == "viz-check":
