@@ -1,0 +1,8 @@
+# Optional CUDA extra for puente-dynamics v0.1.0.
+# Requires a working NVIDIA driver and a CUDA 12.x-compatible stack.
+# Install after the CPU env: pip install -r requirements/cuda.txt
+#
+# Wheel targets CUDA 12.x (cupy-cuda12x). Match your local toolkit as described
+# in docs/CUDA_BINDING.md and docs/ENVIRONMENT.md.
+
+cupy-cuda12x>=13.0,<15

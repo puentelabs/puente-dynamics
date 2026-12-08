@@ -1,9 +1,10 @@
 # Milestone 1 report — Puente Dynamics
 
-**Date:** 2026-12-04  
+**Date:** 2026-12-04 (measurements); refreshed 2026-12-08 for **v0.1.0**  
 **Host:** reference-host (RTX 4090, see `docs/ENVIRONMENT.md`)  
 **Evidence:** `artifacts/m1_bench_full.json` (regenerate with `python -m puente_dynamics bench --full`)  
-**Status:** EMPIRICAL OBSERVATION — numbers below are measured on this machine; not product guarantees.
+**Status:** EMPIRICAL OBSERVATION — numbers below are measured on this machine; not product guarantees.  
+**Release:** [v0.1.0](https://github.com/puentelabs/puente-dynamics/releases/tag/v0.1.0) · Apache-2.0 · public at [github.com/puentelabs/puente-dynamics](https://github.com/puentelabs/puente-dynamics)
 
 ## What shipped
 
@@ -13,18 +14,19 @@
 | CPU bitpack | `uint64` LSB packing; vectorized step; matches oracle |
 | C++ baseline | `eca_cpu_baseline` for fair CUPSS |
 | CUDA | CuPy RawModule/NVRTC; ping-pong; batched `grid.y`; CPU↔CUDA identity tests |
-| API/CLI | `engine.evolve`, extractors, manifest, perturbation (measurement), checkpoints, `evolve`/`dump`/`compare`/`bench` |
+| API/CLI | `engine.evolve`, extractors, manifest, perturbation (measurement), checkpoints, `evolve`/`dump`/`compare`/`bench`/`lab`/`graph` |
 | Bench | Split H2D / kernel / D2H / e2e; workloads A–C |
 | Telemetry/guards | Read-only NVML/CuPy snapshot; cancel token + host/device ceilings |
-
-Headless viz + interactive `LabSession` (`T1.60`/`T1.61`) landed. SPDX/third-party stubs and draft CPU CI (`T0.5`/`T0.6`) landed. License / remote / power-ladder apply remain **owner-only** (`T1.91`).
+| State graph | Exact ring attractors + image-language / surjectivity (`state_graph`); pure-Python cross-check (`state_graph_verify`, T2.15) |
+| Release hygiene | Apache-2.0 LICENSE/NOTICE/SPDX, CPU CI, leak audit, public remote |
 
 ## Correctness
 
-- 283 pytest tests green on the development venv (includes CUDA markers when device present).
+- **302** pytest tests collected at the v0.1.0 tag (CPU suite; CUDA markers when a device is present); polish adds the T2.15 verifier suite on top. CI runs `pytest -m "not cuda"` on Python 3.10 and 3.12.
 - All-256 rule identity CPU↔CUDA at width 64; width battery includes CUDA paths.
 - Perturbation Hamming/XOR parity CPU↔CUDA (`T1.44`).
 - Checkpoint restart equality (JSON + binary sidecar).
+- State-graph production path cross-checked by an independent NumPy-free verifier (`T2.15`).
 
 ## Measured CUPSS (rule 30, best-of short reps)
 
@@ -70,6 +72,6 @@ Batching is where the M1 GPU path pays off most clearly (~1000× vs serial Pytho
 
 ## Explicit non-claims
 
-- No public release, LICENSE, or remote push without owner go-ahead.
-- No power-limit / clock changes performed.
 - Bench numbers are not formal certificates and are not Rule 30 Prize results.
+- No power-limit / clock changes performed.
+- Public release of this engine does not publish private Rule 30 research.

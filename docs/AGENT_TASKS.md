@@ -117,7 +117,7 @@ Coordinates with [`FEATURES.md`](FEATURES.md) and [`AGENTS.md`](../AGENTS.md).
 | T2.12 | Rule-agnostic exact state-graph module: ring functional graph (cycles/transients/basins/GoE) + open-boundary preimage automaton (image words, forbidden words, surjectivity) | F4.* | T1.90 | done | Grok | 2026-12-06 | — | `state_graph.py`; verified vs brute force, all 256 rules; CLI `graph` |
 | T2.13 | CUDA bitset engine for ring graph at `W` up to ~32 (device peel + pointer doubling) | F2.8 F4.* | T2.12 | open | — | — | — | Compare vs NumPy path; W>26 needs chunked/streamed bitsets |
 | T2.14 | Generic K-window avoidance/preimage bitset sweeps over `2^K` states (rule-agnostic, 1 bit/state) with SCC + longest-path DP | F4.* | T2.12 | open | — | — | — | Write from the algorithm; no private research code |
-| T2.15 | Cross-check harness: independent pure-Python verifier for every state-graph result (no native code) | F8.* | T2.12 | open | — | — | — | |
+| T2.15 | Cross-check harness: independent pure-Python verifier for every state-graph result (no native code) | F8.* | T2.12 | done | Grok | 2026-12-08 | — | `state_graph_verify.py` + `verify-graph` CLI; NumPy-free |
 
 ---
 

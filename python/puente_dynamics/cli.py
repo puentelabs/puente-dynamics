@@ -89,6 +89,24 @@ def build_parser() -> argparse.ArgumentParser:
     g.add_argument("--image-n", type=int, default=12, help="Length for image-word count")
     g.add_argument("--skip-ring", action="store_true")
 
+    vg = sub.add_parser(
+        "verify-graph",
+        help="Cross-check state_graph vs pure-Python verifier (T2.15)",
+    )
+    vg.add_argument(
+        "--widths",
+        type=str,
+        default="4,5,6,8",
+        help="Comma-separated ring widths (each <= 20)",
+    )
+    vg.add_argument(
+        "--rules",
+        type=str,
+        default="all",
+        help="'all' or comma-separated rule ids",
+    )
+    vg.add_argument("--image-ns", type=str, default="0,1,2,3,4,5,6")
+
     sub.add_parser("selfcheck", help="Run built-in sanity checks")
     return p
 
@@ -98,6 +116,19 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "selfcheck":
         validate_rule30_table()
         print("selfcheck ok", __version__)
+        return 0
+
+    if args.cmd == "verify-graph":
+        from puente_dynamics.state_graph_verify import verify_against_production
+
+        widths = [int(x) for x in args.widths.split(",") if x.strip()]
+        image_ns = [int(x) for x in args.image_ns.split(",") if x.strip()]
+        if args.rules.strip().lower() == "all":
+            rules: list[int] | range = range(256)
+        else:
+            rules = [int(x) for x in args.rules.split(",") if x.strip()]
+        summary = verify_against_production(rules=rules, widths=widths, image_ns=image_ns)
+        print(json.dumps(summary))
         return 0
 
     if args.cmd == "graph":
