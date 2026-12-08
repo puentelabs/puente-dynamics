@@ -3,7 +3,7 @@
 
 """Puente Dynamics — elementary cellular automata research laboratory."""
 
-__version__ = "0.1.0.dev0"
+__version__ = "0.1.0"
 
 from puente_dynamics.rules import apply_rule_bits, neighborhood_code, rule_table
 

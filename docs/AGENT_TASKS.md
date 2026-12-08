@@ -95,7 +95,7 @@ Coordinates with [`FEATURES.md`](FEATURES.md) and [`AGENTS.md`](../AGENTS.md).
 | ID | Task | Feature | Depends | Status | Owner | Claimed | Done | Notes |
 |---|---|---|---|---|---|---|---|---|
 | T1.90 | Write `docs/MILESTONE1_REPORT.md` with measured numbers + bottlenecks + ROI proposals | F7.* | T1.43 T1.51 T1.52 | done | Grok | 2026-12-04 | — | viz T1.60 still optional; gate T1.91 human |
-| T1.91 | Owner review gate: publish/license/power-ladder authorization | F0.3 F6.5 | T1.90 | open | — | — | — | License+public remote done; tag RC0 + power apply still human |
+| T1.91 | Owner review gate: publish/license/power-ladder authorization | F0.3 F6.5 | T1.90 | open | — | — | — | License+public remote+v0.1.0 done; power-ladder apply still human |
 
 ---
 
@@ -113,7 +113,7 @@ Coordinates with [`FEATURES.md`](FEATURES.md) and [`AGENTS.md`](../AGENTS.md).
 | T2.8 | Richer visual lab: multi-rule compare, diff overlay, region tools | F5.3 F5.4 | T1.61 | open | — | — | — | |
 | T2.9 | Workloads D/E/F + joules metric | F7.D–F F6.3 | T1.90 T1.54 | open | — | — | — | |
 | T2.10 | Power-limit ladder protocol doc + scripts (no apply) | F6.5 | T1.90 | open | — | — | — | Owner must approve apply |
-| T2.11 | Public release checklist (LICENSE, NOTICE, CI, tag) | F0.3 F0.4 | T1.91 | open | — | — | — | LICENSE/NOTICE/CI/push done; tag `v0.1.0-rc0` pending owner |
+| T2.11 | Public release checklist (LICENSE, NOTICE, CI, tag) | F0.3 F0.4 | T1.91 | done | Grok | 2026-12-08 | v0.1.0 | LICENSE/NOTICE/CI/push + tag `v0.1.0` |
 | T2.12 | Rule-agnostic exact state-graph module: ring functional graph (cycles/transients/basins/GoE) + open-boundary preimage automaton (image words, forbidden words, surjectivity) | F4.* | T1.90 | done | Grok | 2026-12-06 | — | `state_graph.py`; verified vs brute force, all 256 rules; CLI `graph` |
 | T2.13 | CUDA bitset engine for ring graph at `W` up to ~32 (device peel + pointer doubling) | F2.8 F4.* | T2.12 | open | — | — | — | Compare vs NumPy path; W>26 needs chunked/streamed bitsets |
 | T2.14 | Generic K-window avoidance/preimage bitset sweeps over `2^K` states (rule-agnostic, 1 bit/state) with SCC + longest-path DP | F4.* | T2.12 | open | — | — | — | Write from the algorithm; no private research code |

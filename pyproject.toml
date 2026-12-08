@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "puente-dynamics"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "GPU-accelerated elementary cellular automata research laboratory for Information Dynamics"
 readme = "README.md"
 requires-python = ">=3.10"
