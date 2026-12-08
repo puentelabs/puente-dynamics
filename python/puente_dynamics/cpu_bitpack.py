@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Puente Labs contributors
+
 """Bit-packed CPU elementary CA (uint64 words, LSB = lowest site index).
 
 Matches `cpu_oracle.step_row` / `evolve` semantics. See `docs/COORDINATES.md`.

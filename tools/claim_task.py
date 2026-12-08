@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Puente Labs contributors
+
 """Claim or release a task row in docs/AGENT_TASKS.md."""
 
 from __future__ import annotations

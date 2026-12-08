@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Puente Labs contributors
+
 """Smoke tests for benchmark harness (does not assert absolute CUPSS)."""
 
 from __future__ import annotations

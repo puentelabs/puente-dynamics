@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Puente Labs contributors
+
 """Rule-agnostic exact state-graph analysis for elementary CA (task T2.12).
 
 Two exact, finite constructions, valid for all 256 rules:

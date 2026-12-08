@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Puente Labs contributors
+
 """Exhaustive elementary-rule truth table checks (CPU oracle)."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2026 Puente Labs contributors
+
 // Bit-packed elementary CA step (uint64 words). Matches CPU COORDINATES.md packing.
 // NVRTC-friendly: no host C++ headers.
 

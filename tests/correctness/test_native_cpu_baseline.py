@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Puente Labs contributors
+
 """Compare C++ baseline evolve output to Python bitpack oracle (task T1.14)."""
 
 from __future__ import annotations

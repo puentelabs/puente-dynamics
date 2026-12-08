@@ -1,40 +1,33 @@
-# SPDX / source-header policy (stub)
+# SPDX / source-header policy
 
-**Status:** policy stub for Milestone 0 (`T0.5`). No `LICENSE` file until the owner chooses one ([`LICENSE.RECOMMENDATION.md`](../LICENSE.RECOMMENDATION.md)).
+**License:** Apache-2.0 (see [`LICENSE`](../LICENSE), [`NOTICE`](../NOTICE)).
 
-## Intent
+## Required header for first-party source
 
-When a license is approved, source files SHOULD carry a short SPDX header so scanners and redistributors can identify terms without reading the whole tree.
-
-## Recommended header (after license approval)
-
-For Python / C / C++ / CUDA:
+Python / PowerShell / CMake:
 
 ```text
 # SPDX-License-Identifier: Apache-2.0
-# Copyright (c) Puente Labs contributors
+# Copyright (c) 2026 Puente Labs contributors
 ```
 
-(Use `//` instead of `#` in C/C++/CUDA.)
-
-Until then:
-
-- Do **not** add SPDX identifiers that claim a license we have not published.
-- New files may omit headers, or use a non-asserting marker:
+C / C++ / CUDA:
 
 ```text
-# Copyright (c) Puente Labs contributors
-# License: pending owner decision — see LICENSE.RECOMMENDATION.md
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2026 Puente Labs contributors
 ```
+
+Apply to new files under `python/`, `src/`, `tests/`, `tools/`, and `app/` when created. Existing first-party sources should carry the same two-line header.
 
 ## Scope
 
 | Path | Expectation |
 |---|---|
-| `python/puente_dynamics/**` | First-party; headers after license |
-| `src/cpu/**`, `src/cuda/**` | First-party; headers after license |
+| `python/puente_dynamics/**`, `src/**`, `tests/**`, `tools/**` | First-party Apache-2.0 |
 | Vendored / adapted third-party | Record in `docs/third_party/`; keep upstream license text |
+| Optional runtime deps (NumPy, CuPy, pygame) | Not vendored; listed in `NOTICE` |
 
 ## NOTICE
 
-A root `NOTICE` file is reserved for Apache-style attribution once licensing is approved. Until then, third-party notes live under [`docs/third_party/`](third_party/README.md).
+Root [`NOTICE`](../NOTICE) holds Apache-style attribution. Expand it when any third-party source is vendored.

@@ -6,7 +6,7 @@ Puente Dynamics is infrastructure for **Information Dynamics**: controlled exper
 
 Rule 30 is a first application. The engine is **rule-agnostic** across all 256 elementary 1-D binary rules.
 
-> Status: **pre-alpha / Milestone 1 engine complete** (owner gate `T1.91` still open). Not yet published. License pending owner decision ([`LICENSE.RECOMMENDATION.md`](LICENSE.RECOMMENDATION.md)).
+> Status: **pre-alpha / Milestone 1 engine complete**. Licensed under [Apache-2.0](LICENSE). First public remote / tag still owner-gated (`T1.91`).
 
 ## What this is / is not
 
@@ -61,6 +61,10 @@ CPU CI draft: [`.github/workflows/ci-cpu.yml`](.github/workflows/ci-cpu.yml) (`w
 Primary workstation **reference-host**: NVIDIA RTX 4090 (24 GB), Intel i7-13700K, 64 GB RAM, Windows 11 Pro.
 
 See [`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md) for the inspected local toolchain snapshot.
+
+## License
+
+Copyright 2026 Puente Labs contributors. Licensed under the Apache License, Version 2.0 — see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
 
 ## Confidentiality
 

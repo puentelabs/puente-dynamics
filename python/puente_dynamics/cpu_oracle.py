@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Puente Labs contributors
+
 """Pure-Python elementary CA oracle (correctness reference).
 
 Not optimized. Bit-packed and CUDA backends must match this semantics.

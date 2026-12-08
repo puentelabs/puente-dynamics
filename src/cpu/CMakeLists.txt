@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Puente Labs contributors
+
 cmake_minimum_required(VERSION 3.16)
 project(puente_dynamics_cpu LANGUAGES CXX)
 

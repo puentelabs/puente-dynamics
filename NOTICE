@@ -1,0 +1,23 @@
+Puente Dynamics
+Copyright 2026 Puente Labs contributors
+
+This product includes software developed at Puente Labs
+(https://github.com/puentelabs).
+
+Licensed under the Apache License, Version 2.0.
+See the LICENSE file and https://www.apache.org/licenses/LICENSE-2.0
+
+---------------------------------------------------------------------------
+Third-party dependencies (not vendored; installed separately by the user)
+
+- NumPy — BSD-3-Clause
+- CuPy (optional [cuda] extra) — MIT
+- pygame (optional [viz] extra) — LGPL; keep optional so the core engine
+  remains Apache-2.0. Do not vendor pygame into this repository.
+
+Design inspiration (no source vendored; see docs/prior_art.md and
+docs/third_party/README.md): CellPyLib (Apache-2.0), published GPU CA /
+bit-packing literature, and PTX LOP3 documentation.
+
+No Rule 30 Prize kit source, private research journals, or gated certificates
+are included in this distribution.

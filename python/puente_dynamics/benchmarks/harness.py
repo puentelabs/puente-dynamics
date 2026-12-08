@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Puente Labs contributors
+
 """Split-timing benchmark harness (task T1.50).
 
 Reports phases separately: init, H2D, kernel, D2H, e2e. CUPSS uses the phase

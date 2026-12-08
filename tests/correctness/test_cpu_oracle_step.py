@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Puente Labs contributors
+
 from __future__ import annotations
 
 from puente_dynamics.cpu_oracle import BoundaryMode, FixedBoundary, evolve, singleton_row, step_row

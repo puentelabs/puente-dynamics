@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Puente Labs contributors
+
 """CUDA ↔ CPU identity tests (T1.21–T1.23, T1.43)."""
 
 from __future__ import annotations

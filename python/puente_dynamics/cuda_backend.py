@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Puente Labs contributors
+
 """CuPy RawModule CUDA backend for bit-packed elementary CA (tasks T1.20–T1.23)."""
 
 from __future__ import annotations

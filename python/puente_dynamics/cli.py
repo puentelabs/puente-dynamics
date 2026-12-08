@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Puente Labs contributors
+
 """CLI entrypoint (tasks T1.30 / T1.33)."""
 
 from __future__ import annotations

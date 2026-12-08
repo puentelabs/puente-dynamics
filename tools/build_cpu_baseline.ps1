@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Puente Labs contributors
+
 # Build native CPU baseline (MSVC via CMake). Does not alter GPU/global settings.
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot

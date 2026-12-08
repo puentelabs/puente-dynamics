@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Puente Labs contributors
+
 """State-graph module vs brute force (T2.12)."""
 
 from __future__ import annotations

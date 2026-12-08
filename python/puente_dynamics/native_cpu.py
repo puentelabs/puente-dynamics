@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Puente Labs contributors
+
 """Helpers to locate and cross-check the native C++ CPU baseline."""
 
 from __future__ import annotations

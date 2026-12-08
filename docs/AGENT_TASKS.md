@@ -95,7 +95,7 @@ Coordinates with [`FEATURES.md`](FEATURES.md) and [`AGENTS.md`](../AGENTS.md).
 | ID | Task | Feature | Depends | Status | Owner | Claimed | Done | Notes |
 |---|---|---|---|---|---|---|---|---|
 | T1.90 | Write `docs/MILESTONE1_REPORT.md` with measured numbers + bottlenecks + ROI proposals | F7.* | T1.43 T1.51 T1.52 | done | Grok | 2026-12-04 | — | viz T1.60 still optional; gate T1.91 human |
-| T1.91 | Owner review gate: publish/license/power-ladder authorization | F0.3 F6.5 | T1.90 | open | — | — | — | Human only |
+| T1.91 | Owner review gate: publish/license/power-ladder authorization | F0.3 F6.5 | T1.90 | open | — | — | — | License=Apache-2.0 done 2026-12-07; remote/push/power still human |
 
 ---
 

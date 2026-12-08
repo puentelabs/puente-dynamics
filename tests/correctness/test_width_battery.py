@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Puente Labs contributors
+
 """Formal width battery (task T1.41): 31/32/33/63/64/65 vs oracle."""
 
 from __future__ import annotations

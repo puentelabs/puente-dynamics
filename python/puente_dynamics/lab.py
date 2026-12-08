@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Puente Labs contributors
+
 """Interactive lab session: start / pause / cancel wired to the engine (T1.61)."""
 
 from __future__ import annotations

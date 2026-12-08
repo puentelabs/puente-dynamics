@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Puente Labs contributors
+
 """Read-only GPU telemetry helpers (task T1.54). Never changes power limits."""
 
 from __future__ import annotations

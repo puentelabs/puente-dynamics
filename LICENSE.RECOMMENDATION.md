@@ -1,19 +1,15 @@
-# License recommendation (owner decision pending)
+# License decision
 
-**Do not publish a LICENSE file until the owner chooses one.**
+**Chosen:** [Apache License 2.0](LICENSE) (owner approval 2026-12-07).
 
-Recommendation for eventual Puente Labs open-source release:
+Still owner-gated for RC0: public remote, first push, CI push/PR triggers, and any power-limit apply. See `T1.91` / `T2.11` in [`docs/AGENT_TASKS.md`](docs/AGENT_TASKS.md).
 
-| Option | Why |
+## Why Apache-2.0
+
+| Option | Role |
 |---|---|
-| **Apache License 2.0** (preferred) | Permissive; explicit patent grant; common for scientific/infra GPU code; compatible with most downstream use. |
-| MIT | Simpler permissive alternative if patent language is unwanted. |
-| BSD-3-Clause | Also fine for academic redistribution. |
+| **Apache-2.0 (selected)** | Permissive; explicit patent grant; common for scientific/infra GPU code |
+| MIT | Shorter alternative if patent language were unwanted |
+| BSD-3-Clause | Also fine; no advantage over Apache-2.0 here |
 
-Avoid copyleft (GPL/LGPL) unless there is a deliberate reason to force reciprocal sharing of derivative engines.
-
-When licensing is approved:
-
-1. Add the chosen `LICENSE` at the repository root.
-2. Add SPDX identifiers to source file headers if desired.
-3. Record third-party notices for any vendored/adapted code (CAE, CellPyLib ideas, etc.) in `NOTICE` or `docs/third_party.md`.
+Copyleft (GPL/LGPL) was declined for the core engine so derivatives are not forced open. Optional `pygame` stays an LGPL `[viz]` extra and is not vendored.

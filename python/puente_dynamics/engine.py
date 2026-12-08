@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Puente Labs contributors
+
 """Backend-agnostic Engine protocol (task T1.30)."""
 
 from __future__ import annotations

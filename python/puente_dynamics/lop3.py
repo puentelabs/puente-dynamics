@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Puente Labs contributors
+
 """Host-side PTX lop3.b32 immLut helpers (Wolfram-compatible operand order)."""
 
 from __future__ import annotations

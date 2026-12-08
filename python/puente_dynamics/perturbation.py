@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Puente Labs contributors
+
 """Perturbation helpers and Hamming/XOR measurements (task T1.34).
 
 All outputs are labeled measurements, not certificates.

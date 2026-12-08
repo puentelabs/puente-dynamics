@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Puente Labs contributors
+
 """LabSession start/pause/cancel (T1.61)."""
 
 from __future__ import annotations

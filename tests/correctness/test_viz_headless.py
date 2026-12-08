@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Puente Labs contributors
+
 from puente_dynamics.viz import run_headless_selfcheck, spacetime_to_rgb
 
 

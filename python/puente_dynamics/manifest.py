@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Puente Labs contributors
+
 """Experiment manifest writer for reproducibility (task T1.32)."""
 
 from __future__ import annotations

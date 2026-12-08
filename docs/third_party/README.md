@@ -1,6 +1,6 @@
 # Third-party research & attribution notes
 
-Skeleton for Milestone 0 (`T0.5`). Expand before any public release that vendors or adapts external code.
+First-party code is **Apache-2.0** ([`LICENSE`](../../LICENSE), [`NOTICE`](../../NOTICE)). Expand this file before any release that vendors or adapts external source.
 
 **Policy:** reuse *techniques* freely; do not copy confidential Rule 30 research; attribute licenses before vendoring source.
 
