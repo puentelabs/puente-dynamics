@@ -1,7 +1,7 @@
 # Milestone 1 report — Puente Dynamics
 
 **Date:** 2026-12-04 (measurements); refreshed 2026-12-08 for **v0.1.0**  
-**Host:** reference-host (RTX 4090, see `docs/ENVIRONMENT.md`)  
+**Host:** reference development workstation (RTX 4090, see `docs/ENVIRONMENT.md`)  
 **Evidence:** `artifacts/m1_bench_full.json` (regenerate with `python -m puente_dynamics bench --full`)  
 **Status:** EMPIRICAL OBSERVATION — numbers below are measured on this machine; not product guarantees.  
 **Release:** [v0.1.0](https://github.com/puentelabs/puente-dynamics/releases/tag/v0.1.0) · Apache-2.0 · public at [github.com/puentelabs/puente-dynamics](https://github.com/puentelabs/puente-dynamics)

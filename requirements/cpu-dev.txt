@@ -1,7 +1,7 @@
 # Pinned CPU + dev stack for puente-dynamics v0.1.0 (Python >=3.10).
 # Install: pip install -r requirements/cpu-dev.txt && pip install -e .
 #
-# Regenerated from the reference-host bootstrap venv (2026-12-08). Re-pin when cutting
+# Regenerated from the bootstrap venv (2026-12-08). Re-pin when cutting
 # a release; day-to-day development may use the looser ranges in pyproject.toml.
 
 numpy==2.2.6

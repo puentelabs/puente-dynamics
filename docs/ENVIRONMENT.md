@@ -1,4 +1,4 @@
-# Environment snapshot — reference-host
+# Environment snapshot — reference development host
 
 Inspected 2026-12-03 (read-only). Do not treat this as a pinned lockfile.
 

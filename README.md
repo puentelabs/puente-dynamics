@@ -92,7 +92,7 @@ Coordination rules: [`AGENTS.md`](AGENTS.md).
 
 ## Hardware reference
 
-Primary workstation **reference-host**: NVIDIA RTX 4090 (24 GB), Intel i7-13700K, 64 GB RAM, Windows 11 Pro.  
+Reference development host used for Milestone 1 numbers: NVIDIA RTX 4090 (24 GB), Intel i7-13700K, 64 GB RAM, Windows 11 Pro.  
 Toolchain snapshot: [`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md).  
 CPU CI: [`.github/workflows/ci-cpu.yml`](.github/workflows/ci-cpu.yml) (Python 3.10 / 3.12).
 
