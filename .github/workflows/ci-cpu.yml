@@ -1,15 +1,12 @@
-# CPU CI draft (task T0.6).
-# Push/PR triggers stay commented until a public remote exists and the owner
-# enables them. Until then, run locally or via workflow_dispatch after remote+Actions.
+# CPU CI (task T0.6 / RC0).
 name: ci-cpu
 
 on:
   workflow_dispatch:
-  # Uncomment when remote + owner OK:
-  # push:
-  #   branches: [main]
-  # pull_request:
-  #   branches: [main]
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
 
 jobs:
   cpu-tests:
