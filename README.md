@@ -6,7 +6,7 @@ Puente Dynamics is infrastructure for **Information Dynamics**: controlled exper
 
 Rule 30 is a first application. The engine is **rule-agnostic** across all 256 elementary 1-D binary rules.
 
-> Status: **pre-alpha / Milestone 1 engine complete**. Licensed under [Apache-2.0](LICENSE). First public remote / tag still owner-gated (`T1.91`).
+> Status: **pre-alpha / Milestone 1 engine complete**. Licensed under [Apache-2.0](LICENSE). Public repo: [github.com/puentelabs/puente-dynamics](https://github.com/puentelabs/puente-dynamics). RC0 tag still optional.
 
 ## What this is / is not
 
